@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This is for you.</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400&display=swap" rel="stylesheet">
 <style>
 body{margin:0;padding:12px;background:#000;color:#fff}
 pre{margin:0 auto;width:max-content;font-family:"Courier New",monospace;line-height:1.2;letter-spacing:0}
@@ -11,11 +12,22 @@ pre{margin:0 auto;width:max-content;font-family:"Courier New",monospace;line-hei
 .ticker span{display:inline-block;padding-left:100%;animation:run 16s linear infinite}
 @keyframes run{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.ticker{white-space:normal;text-align:center}.ticker span{padding:0;animation:none}}
+.letter{box-sizing:border-box;max-width:620px;margin:48px auto 32px;padding:32px 24px 32px 56px;border-radius:4px 14px 14px 4px;color:#2b2a45;font:300 20px/32px "Kalam","Segoe Print",cursive;
+background:linear-gradient(90deg,transparent 40px,#e58c9a 40px,#e58c9a 42px,transparent 42px),repeating-linear-gradient(transparent 0 31px,#c9d3ea 31px 32px) 0 32px,#fdfaf2;
+box-shadow:6px 6px 0 #d9d2c3,12px 12px 0 #a9a295,0 0 60px rgba(255,214,150,.3)}
+.letter p{margin:0 0 32px}
+.letter p:last-child{margin:0;text-align:right}
 </style>
 </head>
 <body>
 <div class="ticker"><span>This is for you. Thank you for such a great year together.</span></div>
 <pre id="art" role="img" aria-label="ASCII art picture">Loading…</pre>
+<main class="letter">
+<p>In the many years, our memories still continue to pile up like a busy diary,</p>
+<p>I thank you for bringing more light into my dim life,<br>I thank you for teaching me what it means to be truly kind,<br>I thank you for all the conversations we shared together.</p>
+<p>What ever life brings upon your table, I will be there, and whatever it brings upon mine,</p>
+<p>I’m grateful enough to know that you’ll be there as well.</p>
+</main>
 <script>
 let msg = "This is for you. Thank you for such a great year together. \u2022 ";
 setInterval(() => { msg = msg.slice(1) + msg[0]; document.title = msg; }, 250);
