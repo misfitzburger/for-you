@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This is for you.</title>
+<style>
+body{margin:0;padding:12px;background:#fff;color:#111}
+pre{margin:0 auto;width:max-content;font-family:"Courier New",monospace;line-height:1.2;letter-spacing:0}
+.ticker{overflow:hidden;white-space:nowrap;font:20px "Courier New",monospace;margin-bottom:12px}
+.ticker span{display:inline-block;padding-left:100%;animation:run 16s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker{white-space:normal;text-align:center}.ticker span{padding:0;animation:none}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>This is for you. Thank you for such a great year together.</span></div>
+<pre id="art" role="img" aria-label="ASCII art picture">Loading…</pre>
+<script>
+let msg = "This is for you. Thank you for such a great year together. \u2022 ";
+setInterval(() => { msg = msg.slice(1) + msg[0]; document.title = msg; }, 250);
+const art = document.getElementById('art');
+function fit(){
+  art.style.fontSize = '10px';
+  const w = art.getBoundingClientRect().width;
+  art.style.fontSize = (10 * (document.body.clientWidth - 24) / w) + 'px';
+}
+fetch('art.txt')
+  .then(r => { if (!r.ok) throw 0; return r.text(); })
+  .then(t => { art.textContent = t; fit(); addEventListener('resize', fit); })
+  .catch(() => { art.textContent = 'Could not load art.txt. Upload it next to index.html and open the page from GitHub Pages.'; });
+</script>
+</body>
+</html>
